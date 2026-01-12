@@ -60,9 +60,7 @@ with each of the BEAST 2 analyses you are comparing partitioned in its own subdi
 Each of these subdirectories should contain either:
 * All the BEAST 2 '.log', '.trees', '.out' and the 'xml' that pertain to one set of sequences. The 'xml' should be called 'beast.xml'.
 * A further subdirectory named 'beast_outputs' containing all the files mentioned above.
-> Note  you can provide the paths to the xmls used to run BEAST 2. This done in a 
-> yml file with the parameter 'beast_xml_path' being a dictionary (keys being the subdirectories, values being the xml paths).
-> Remember to append your `beast_pype diagnose-results` command with `-f PATH-YML-FILE`. 
+> **Note** you can provide the paths to the xmls used to run BEAST 2 via a yml file by appending your `beast_pype diagnose-results` command with `-f PATH-YML-FILE`. The entries regarding each xml in the yml file should take the form `subdirectory_name: PATH-TO-BEAST-XML-USED-INT-ANALYSIS`, with each entry being on a separate line.
 
 Report templates for simple analyses produces a parameterized copy of [Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb)
 in the PATH-TO-BEAST-2-OUTPUTS. This is to be run manually and contains its own instructions.
