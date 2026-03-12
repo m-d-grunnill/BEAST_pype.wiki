@@ -86,10 +86,12 @@ A forerunner and inspiration of this work was [CoV flow](https://gitlab.in2p3.fr
 
 BEAST_pype would not be possible without:
 * [BEAST 2](https://www.beast2.org/) also [Bouckaert R. *et al.* (2019)](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006650)
+
 * The initial work on [BEAST2xml](https://github.com/acorg/beast2-xml/tree/master) by Terry Jones.
 
-IQTree  
-TimeTree
+* [IQ-Tree](https://iqtree.github.io/) version 3, Wong et al. 2025.
+
+* [TimeTree](https://treetime.readthedocs.io/en/latest/index.html) by Pavel Sagulenko and Richard Neher.
   
 
 
