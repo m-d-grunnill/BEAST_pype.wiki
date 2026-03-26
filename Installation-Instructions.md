@@ -14,8 +14,9 @@ conda activate beast_pype
 
 3. For Jupyter you will need to add a beast_pype environment **python** kernel and a **bash** kernel:
 ```bash
-  python -m ipykernel install --user --name=beast_pype
-  python -m bash_kernel.install --user
+python -m ipykernel install --user --name=beast_pype
+python -m bash_kernel.install --user
+Rscript -e 'IRkernel::installspec(name="ir-beast_pype_R", displayname = "beast_pype_R")'
 ```
 
 4. You will need to install BEAST 2 packages for the BEAST that a template BEAST 2 xml uses (see https://www.beast2.org/managing-packages/)
