@@ -13,7 +13,7 @@ There are three variations of the Generic workflow that can be run:
 3. [Ready to go xml](#variation-3-using-a-ready-to-go-xml)
 
 # Workflow Inputs  
-- This workflow will work with any BEAST 2 [template-xml](Glossary-of-Terms.md#template-xml) or a [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml).
+- This workflow is intended for use with any BEAST 2 [template-xml](Glossary-of-Terms.md#template-xml) or a [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml).
   - A [template-xml](Glossary-of-Terms.md#template-xml) has the sequences from a fasta file inserted, and depending on other
   settings an initial tree added before being run by BEAST 2.  
   - A [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml) BDSky-Serial xml will simply be run by BEAST 2.  
@@ -63,7 +63,7 @@ A template Parameter Yaml has been provided for use with the  [Generic workflow 
 
 ## Examples of running the Generic Workflow 
 
-Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples) and [parameters/locally_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples). Launching any of the workflows with the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-Generic_*` or `LOCAL-Test-Generic_*` containing a **time stamped** folder (format 'YYYY-MM-DD_hour-min-sec').  
+Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/Generic](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/Generic) and [parameters/locally_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples). Launching any of the workflows with the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-Generic_*` or `LOCAL-Test-Generic_*` containing a **time stamped** folder (format 'YYYY-MM-DD_hour-min-sec').  
 
 If you [launched a workflow using slurm](Overview-of-running-workflows.md#running-on-hpc-via-sbatch), via `sbatch run-workflow.slurm workflows/Generic.ipnyb PATH_TO_PARAMETERS.yml`, shortly after the Generic workflow is 
 launched a running copy of [Generic workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb)
@@ -91,7 +91,7 @@ The 'time stamped' folder will gradually fill with:
    * If running locally [Phase-4-GNU-Parallel-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-GNU-Parallel-Running-BEAST.ipynb). 
 7. The folder `beast_outputs`. This houses all beast outputs (log files, .out files, tree files, etc.).
 8. A copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb)
-   * If running via sbatch this will apper after shortly the folder `beast_outputs`.
+   * If running via sbatch this will appear after shortly the folder `beast_outputs`.
    * If running locally this will appear after all the BEAST runs have finished. 
 
 
@@ -107,7 +107,10 @@ Running will [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://gith
   * The BEAST_pype-Report.ipynb notebook this contains summary figures and statistics of the results from running BEAST_pype.
   * The BEAST_pype-Report.html. This a html version of BEAST_pype-Report.ipynb with the code cells removed.
   * If you are running BEAST_pype on via sbatch the file 'BEAST_slurm_stats.csv' should appear. This is dataframe of various metrics recorded by slurm as it carried out your BEAST runs. 
-  * The MCC tree file 'mcc.nexus'.
+  * The MCC tree file 'mcc_tree.nexus'.
+  * The Tree-Report.ipynb notebook this contains summary figures and statistics of the trees from BEAST_pype.
+  * The file 'mcc_tree_data.csv' is a dataframe on each node and tip listed 'mcc_tree.nexus', with fields starting with 'height' converted to a date (YYYY-MM-DD, format).
+  * The Tree-Report.html. This a html version of Tree-Report.ipynb with the code cells removed.
 
 
 
@@ -132,18 +135,18 @@ There several variations available for running the Generic Workflow.
 ![simple_workflow_full.png](image_files/simple_workflow_full.png)
 
 The examples in the two sections below will run the variation of the workflow with
-the parameters set in [parameters/sbatch_run_examples/Generic_full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic_full.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic_full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic_full.yml) (for running locally). These examples will
+the parameters set in [parameters/sbatch_run_examples/Generic/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic/full.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic/full.yml) (for running locally). These examples will
 also create the directory `SBATCH-Test-Generic_full` if running via sbatch or `Local-Test-Generic_full` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 
 ### Running on a HPC via SBATCH
-> **Note** before using parameters/sbatch_run_examples/Generic_full.yml: 
-> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '.
+> **Note** before using parameters/sbatch_run_examples/Generic/full.yml: 
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
 
 To run the full version of [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) from command line via slurm's `sbatch` enter the following command:
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
-sbatch run-workflow.slurm Generic parameters/sbatch_run_examples/Generic_full.yml
+sbatch run-workflow.slurm Generic parameters/sbatch_run_examples/Generic/full.yml
 ```
 
 
@@ -152,7 +155,7 @@ To run the full version of [Generic workflow](https://github.com/m-d-grunnill/BE
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
 conda activate beast_pype
-beast_pype run-workflow Generic parameters/locally_run_examples/Generic_full.yml
+beast_pype run-workflow Generic parameters/locally_run_examples/Generic/full.yml
 ```
 
 > **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,
@@ -168,23 +171,23 @@ For this reason we have created a variation of this workflow that skips building
 
 
 ### Modification to Input 
-[Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) can skip building the initial tree building phase if the line `use_initial_tree: False` is the parameter yml. See [parameters/sbatch_run_examples/Generic_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic_no-initial-tree.yml) and [parameters/locally_run_examples/Generic_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic_no-initial-tree.yml) for examples. 
+[Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) can skip building the initial tree building phase if the line `use_initial_tree: False` is the parameter yml. See [parameters/sbatch_run_examples/Generic/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic/no-initial-tree.yml) and [parameters/locally_run_examples/Generic/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic/no-initial-tree.yml) for examples. 
 
 > **REMINDER:** You can alter a copy of `[parameters/Template_Generic.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/Template_Generic.yml) so the initial tree building phase can be skipped. See [Setting up a parameter yml file](#setting-up-a-parameter-yml-file-) section above.
 
 ### Launching via Command Line
 The examples in the two sections below will run the variation of the workflow with
-the parameters set in [parameters/sbatch_run_examples/Generic_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic_no-initial-tree.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic_no-initial-tree.yml) (for running locally). These examples will
+the parameters set in [parameters/sbatch_run_examples/Generic/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic/no-initial-tree.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic/no-initial-tree.yml) (for running locally). These examples will
 also create the directory `SBATCH-Test-Generic_no-initial-tree` if running via sbatch or `Local-Test-Generic_no-initial-tree` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 #### Running on a HPC via SBATCH
-> **Note** before using parameters/sbatch_run_examples/Generic_no-initial-tree.yml: 
-> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '.
+> **Note** before using parameters/sbatch_run_examples/Generic/no-initial-tree.yml: 
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
 > 
 To run the full version of [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) from command line via slurm's `sbatch` enter the following command:
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
-sbatch run-workflow.slurm Generic parameters/sbatch_run_examples/Generic_no-initial-tree.yml
+sbatch run-workflow.slurm Generic parameters/sbatch_run_examples/Generic/no-initial-tree.yml
 ```
 
 #### Running Locally
@@ -192,7 +195,7 @@ To run the full version of [Generic workflow](https://github.com/m-d-grunnill/BE
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
 conda activate beast_pype
-beast_pype run-workflow Generic parameters/locally_run_examples/Generic_no-initial-tree.yml
+beast_pype run-workflow Generic parameters/locally_run_examples/Generic/no-initial-tree.yml
 ```
 
 > **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,
@@ -214,23 +217,23 @@ You may have a BEAST xml that you wish to run directly with the [Generic workflo
 
 ### Modification to Input
 This can be done by adding the variable `ready_to_go_xml` with the path to that BEAST xml in the parameter yml file.  
-See [parameters/sbatch_run_examples/Generic_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic_xml-ready-to-go.yml) and [parameters/locally_run_examples/Generic_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic_xml-ready-to-go.yml) for examples. 
+See [parameters/sbatch_run_examples/Generic/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic/xml-ready-to-go.yml) and [parameters/locally_run_examples/Generic/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic/xml-ready-to-go.yml) for examples. 
 
 > **REMINDER:** You can alter a copy of `[parameters/Template_Generic.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/Template_Generic.yml) so a [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml) can be used. See [Setting up a parameter yml file](#setting-up-a-parameter-yml-file-) section above.
 
 ### Launching via Command Line
 The examples in the two sections below will run the variation of the workflow with
-the parameters set in [parameters/sbatch_run_examples/Generic_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic_xml-ready-to-go.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic_xml-ready-to-go.yml) (for running locally). These examples will
+the parameters set in [parameters/sbatch_run_examples/Generic/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic/xml-ready-to-go.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic/xml-ready-to-go.yml) (for running locally). These examples will
 also create the directory `SBATCH-Test-Generic_xml-ready-to-go` if running via sbatch or `Local-Test-Generic_xml-ready-to-go` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 #### Running on a HPC via SBATCH
-> **Note** before using parameters/sbatch_run_examples/Generic_xml-ready-to-go.yml: 
-> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '.
+> **Note** before using parameters/sbatch_run_examples/Generic/xml-ready-to-go.yml: 
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
 
 To run the xml-ready-to-go version of [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) from command line via slurm's `sbatch` enter the following command:
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
-sbatch run-workflow.slurm Generic parameters/sbatch_run_examples/Generic_xml-ready-to-go.yml
+sbatch run-workflow.slurm Generic parameters/sbatch_run_examples/Generic/xml-ready-to-go.yml
 ```
 
 #### Running Locally
@@ -238,7 +241,7 @@ To run the xml-ready-to-go version of [Generic workflow](https://github.com/m-d-
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
 conda activate beast_pype
-beast_pype run-workflow Generic parameters/locally_run_examples/Generic_xml-ready-to-go.yml
+beast_pype run-workflow Generic parameters/locally_run_examples/Generic/xml-ready-to-go.yml
 ```
 
 > **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,

@@ -69,7 +69,7 @@ A template Parameter Yaml has been provided for use with the [BDSKY-Serial workf
 
 ## Examples of running the BDSKY-Serial Workflow 
 
-Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples) and [parameters/locally_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples). Launching any of the workflows with the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-BDSKY-Serial_*` or `LOCAL-Test-BDSKY-Serial_*` containing a **time stamped** folder (format 'YYYY-MM-DD_hour-min-sec').  
+Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/BDSKY-Serial](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/BDSKY-Serial) and [parameters/locally_run_examples/BDSKY-Serial](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/BDSKY-Serial). Launching any of the workflows with the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-BDSKY-Serial_*` or `LOCAL-Test-BDSKY-Serial_*` containing a **time stamped** folder (format 'YYYY-MM-DD_hour-min-sec').  
 
 If you [launched a workflow using slurm](Overview-of-running-workflows.md#running-on-hpc-via-sbatch), via `sbatch run-workflow.slurm workflows/BDSKY-Serial.ipnyb PATH_TO_PARAMETERS.yml`,  shortly after the BDSKY-Serial workflow is 
 launched a running copy of [BDSKY-Serial workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb)
@@ -112,6 +112,9 @@ Running will [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://gith
   * The BEAST_pype-Report.html. This a html version of BEAST_pype-Report.ipynb with the code cells removed.
   * If you are running BEAST_pype on via sbatch the file 'BEAST_slurm_stats.csv' should appear. This is dataframe of various metrics recorded by slurm as it carried out your BEAST runs. 
   * The MCC tree file 'mcc.nexus'.
+  * The Tree-Report.ipynb notebook this contains summary figures and statistics of the trees from BEAST_pype.
+  * The file 'mcc_tree_data.csv' is a dataframe on each node and tip listed 'mcc_tree.nexus', with fields starting with 'height' converted to a date (YYYY-MM-DD, format).
+  * The Tree-Report.html. This a html version of Tree-Report.ipynb with the code cells removed.
 
 ### Checking on Progress
 The progress of the MCMC BEAST 2 chains can be checked via opening the files
@@ -132,17 +135,17 @@ There several variations available for running the BDSKY-Serial Workflow.
 ![simple_workflow_full.png](image_files/simple_workflow_full.png)
 
 The examples in the two sections below will run the variation of the workflow with
-the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial_full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial_full.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial_full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial_full.yml) (for running locally). These examples will
+the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial/full.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial/full.yml) (for running locally). These examples will
 also create the directory `SBATCH-Test-BDSKY-Serial_full` if running via sbatch or `Local-Test-BDSKY-Serial_full` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 #### Running on a HPC via SBATCH
-> **Note** before using parameters/sbatch_run_examples/BDSKY-Serial_full.yml: 
-> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '.
+> **Note** before using parameters/sbatch_run_examples/BDSKY-Serial/full.yml: 
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
 
 To run the full version of [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) from command line via slurm's `sbatch` enter the following command:
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
-sbatch run-workflow.slurm BDSKY-Serial parameters/sbatch_run_examples/BDSKY-Serial_full.yml
+sbatch run-workflow.slurm BDSKY-Serial parameters/sbatch_run_examples/BDSKY-Serial/full.yml
 ```
 
 #### Running Locally
@@ -150,7 +153,7 @@ To run the full version of [BDSKY-Serial workflow](https://github.com/m-d-grunni
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
 conda activate beast_pype
-beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Serial_full.yml
+beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Serial/full.yml
 ```
 
 > **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,
@@ -165,23 +168,23 @@ The full [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree
 
 
 ### Modification to Input 
-[BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb)  can skip building the initial tree building phase if the line `use_initial_tree: False` is the parameter yml. See [parameters/sbatch_run_examples/BDSKY-Serial_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial_no-initial-tree.yml) and [parameters/locally_run_examples/BDSKY-Serial_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial_no-initial-tree.yml) for examples. 
+[BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb)  can skip building the initial tree building phase if the line `use_initial_tree: False` is the parameter yml. See [parameters/sbatch_run_examples/BDSKY-Serial/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial/no-initial-tree.yml) and [parameters/locally_run_examples/BDSKY-Serial/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial/no-initial-tree.yml) for examples. 
 
 > **REMINDER:** You can alter a copy of `[parameters/Template_BDSKY-Serial.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/Template_BDSKY-Serial.yml) so the initial tree building phase can be skipped. See [Setting up a parameter yml file](#setting-up-a-parameter-yml-file-) section above.
 
 ### Launching via Command Line
 The examples in the two sections below will run the variation of the workflow with
-the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial_no-initial-tree.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial_no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial_no-initial-tree.yml) (for running locally). These examples will
+the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial/no-initial-tree.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial/no-initial-tree.yml) (for running locally). These examples will
 also create the directory `SBATCH-Test-BDSKY-Serial_no-initial-tree` if running via sbatch or `Local-Test-BDSKY-Serial_no-initial-tree` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 #### Running on a HPC via SBATCH
-> **Note** before using parameters/sbatch_run_examples/BDSKY-Serial_no-initial-tree.yml 
-> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '.
+> **Note** before using parameters/sbatch_run_examples/BDSKY-Serial/no-initial-tree.yml 
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
 
 To run the full version of [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) from command line via slurm's `sbatch` enter the following command:
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
-sbatch run-workflow.slurm BDSKY-Serial parameters/sbatch_run_examples/BDSKY-Serial_no-initial-tree.yml
+sbatch run-workflow.slurm BDSKY-Serial parameters/sbatch_run_examples/BDSKY-Serial/no-initial-tree.yml
 ```
 
 #### Running Locally
@@ -189,7 +192,7 @@ To run the full version of [BDSKY-Serial workflow](https://github.com/m-d-grunni
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
 conda activate beast_pype
-beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Serial_no-initial-tree.yml
+beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Serial/no-initial-tree.yml
 ```
 
 > **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,
@@ -211,23 +214,23 @@ You may have a BEAST xml that you wish to run directly with the [BDSKY-Serial wo
 
 ### Modification to Input
 This can be done by adding the variable `ready_to_go_xml` with the path to that BEAST xml in the parameter yml file.  
-See [parameters/sbatch_run_examples/BDSKY-Serial_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial_xml-ready-to-go.yml) and [parameters/locally_run_examples/BDSKY-Serial_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial_xml-ready-to-go.yml) for examples. 
+See [parameters/sbatch_run_examples/BDSKY-Serial/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial/xml-ready-to-go.yml) and [parameters/locally_run_examples/BDSKY-Serial/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial/xml-ready-to-go.yml) for examples. 
 
 > **REMINDER:** You can alter a copy of `[parameters/Template_BDSKY-Serial.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/Template_BDSKY-Serial.yml) so a [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml) can be used. See [Setting up a parameter yml file](#setting-up-a-parameter-yml-file-) section above.
 
 ### Launching via Command Line
 The examples in the two sections below will run the variation of the workflow with
-the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial_xml-ready-to-go.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial_xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial_xml-ready-to-go.yml) (for running locally). These examples will
+the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial/xml-ready-to-go.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial/xml-ready-to-go.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial/xml-ready-to-go.yml) (for running locally). These examples will
 also create the directory `SBATCH-Test-BDSKY-Serial_xml-ready-to-go` if running via sbatch or `Local-Test-BDSKY-Serial_xml-ready-to-go` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 #### Running on a HPC via SBATCH
-> **Note** before using parameters/sbatch_run_examples/BDSKY-Serial_xml-ready-to-go.yml
-> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '.
+> **Note** before using parameters/sbatch_run_examples/BDSKY-Serial/xml-ready-to-go.yml
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
 
 To run the xml-ready-to-go version of [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) from command line via slurm's `sbatch` enter the following command:
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
-sbatch run-workflow.slurm BDSKY-Serial parameters/sbatch_run_examples/BDSKY-Serial_xml-ready-to-go.yml
+sbatch run-workflow.slurm BDSKY-Serial parameters/sbatch_run_examples/BDSKY-Serial/xml-ready-to-go.yml
 ```
 
 #### Running Locally
@@ -235,7 +238,7 @@ To run the xml-ready-to-go version of [BDSKY-Serial workflow](https://github.com
 ```bash
 cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
 conda activate beast_pype
-beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Serial_xml-ready-to-go.yml
+beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Serial/xml-ready-to-go.yml
 ```
 
 > **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,

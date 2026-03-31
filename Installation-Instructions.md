@@ -16,7 +16,7 @@ conda activate beast_pype
 ```bash
 python -m ipykernel install --user --name=beast_pype
 python -m bash_kernel.install --user
-Rscript -e 'IRkernel::installspec(name="ir-beast_pype_R", displayname = "beast_pype_R")'
+Rscript -e 'IRkernel::installspec(name="beast_pype_R", displayname = "beast_pype_R")'
 ```
 
 4. You will need to install BEAST 2 packages for the BEAST that a template BEAST 2 xml uses (see https://www.beast2.org/managing-packages/)
@@ -58,6 +58,7 @@ conda env create -f requirements.yml -n dev_beast_pype
 conda activate dev_beast_pype
 python -m ipykernel install --user --name=dev_beast_pype
 python -m bash_kernel.install --user
+Rscript -e 'IRkernel::installspec(name="ir-dev_beast_pype", displayname = "dev_beast_pype")'
 ```
 4. The beast_pype package itself will need to be installed. The command below will create an editable installation of beast-pype, meaning that editing the files in the repo will effect the installed version of beast-pype.
 ```bash

@@ -16,8 +16,8 @@ Most workflows have variations allowing you to
 * Skip phases 1-3 if you have a BEAST 2 xml that is ready to go unaltered and run by BEAST 2.
 * Skip phase 2 if you don't want to use a MLE tree for an initial tree when running BEAST 2.  
 
-$${\color{red}\textbf{NOTE:}}$$ Phase 1 is sometimes skipped as a there maybe no need to sort or gather metadata depending on the workflow. 
-It is expected that the user come prepared with the appropriate input data to run the BEAST_pype. 
+$${\color{red}\textbf{NOTE:}}$$ Phase 1 is only used in Comparative Workflows. 
+It is expected that the user comes prepared with the appropriate input data to run the BEAST_pype (i.e. an aligned fasta file with metadata in csv or tsv). 
 
 # Running BEAST_pype Workflows
 
@@ -29,15 +29,14 @@ General steps:
 ## Running on HPC via SBATCH
 ### Before Launching BEAST_pype Workflows via Slurm's sbatch 
 
-**BEFORE RUNNING THE EXAMPLES IN THIS WIKI** you **MAY** need to know which partition
-to run a BEAST_pype workflow on. A list of the available partitions can be found using 
-the slurm command `sinfo`. That being said it, maybe best to ask the administrator of 
-the HPC you intend to run BEAST_pype on which partition to use.  
+**BEFORE RUNNING THE EXAMPLES IN THIS WIKI** you **MAY** need to know which partition and account
+to run a BEAST_pype workflow on. Ask the administrator of 
+the HPC you intend to run BEAST_pype on which partition and account to use.  
 
-Once you know which partition to use you can alter line 11 of your copy of [run-workflow.slurm](https://github.com/m-d-grunnill/BEAST_pype/blob/main/run-workflow.slurm)
-to read:
+Once you know which partition and account to use you can alter line 11-12 of your copy of [run-workflow.slurm](https://github.com/m-d-grunnill/BEAST_pype/blob/main/run-workflow.slurm). Replacing PARTITION_YOU_WILL_USE and ACCOUNT_YOU_WILL_USE accordingly.
 ```bash
-#SBATCH -p NAME_OF_PARTITION_TO_USE
+#SBATCH --partition=PARTITION_YOU_WILL_USE # Partition name (if required by your HPC)
+#SBATCH --account=ACCOUNT_YOU_WILL_USE # Account name for billing (if required by your HPC)
 ```
 `run-workflow.slurm` is a specialized [shell script for running sbatch jobs](https://hpc-uit.readthedocs.io/en/latest/jobs/examples.html). The
 top of `run-workflow.slurm` has `#SBATCH` arguments that you may
