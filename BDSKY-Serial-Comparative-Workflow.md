@@ -54,10 +54,10 @@ A template Parameter Yaml has been provided for use with the  [BDSKY-Serial Comp
 
 ## Examples of running the BDSKY-Serial Comparative Workflow 
 
-Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/BDSKY-Serial-Comparative) and [parameters/locally_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/BDSKY-Serial-Comparative). Launching any of the workflows with any of the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-BDSKY-Serial-Comparative_*` or `LOCAL-Test-BDSKY-Serial-Comparative_*` containing a **time stamped** folder (format 'YYYY-MM-DD_hour-min-sec').  
+Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/BDSKY-Serial-Comparative) and [parameters/locally_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/BDSKY-Serial-Comparative). Launching any of the workflows with any of the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-BDSKY-Serial-Comparative_*` or `LOCAL-Test-BDSKY-Serial-Comparative_*` containing a **time stamped** directory (format 'YYYY-MM-DD_hour-min-sec').  
 
 If you [launched a workflow using slurm](Overview-of-running-workflows.md#running-on-hpc-via-sbatch), via `sbatch run-workflow.slurm BDSKY-Serial-Comparative PATH_TO_PARAMETERS.yml`, shortly after the BDSKY-Serial Comparative workflow is launched a running copy of [BDSKY-Serial Comparative workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial-Comparative.ipynb)
-should appear in the **time stamped** folder. 
+should appear in the **time stamped** directory. 
 
 If you [launched a workflow locally at command line](Overview-of-running-workflows.md#running-locally-via-papermill), via `papermill run-workflow.slurm workflows/BDSKY-Serial.ipnyb PATH_TO_OUTPUT_NOTEBOOK.ipnyb PATH_TO_PARAMETERS.yml`, the
 running copy of [BDSKY-Serial Comparative workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial-Comparative.ipynb) should appear 
@@ -68,23 +68,23 @@ in [BDSKY-Serial Comparative workflow notebook](https://github.com/m-d-grunnill/
 ![top_of_BDSKY-Comparative_part1.png](image_files/top_of_BDSKY-Comparative_part1.png)
 ![top_of_BDSKY-Comparative_part2.png](image_files/top_of_BDSKY-Comparative_part2.png)
 
-### Workflow Outputs (in the Time Stamped Folder)
-The 'time stamped' folder will gradually fill with:
+### Workflow Outputs (in the Time Stamped directory)
+The 'time stamped' directory will gradually fill with:
 1. A running copy of [Phase-1-Metadata-and-Sequence-Separation.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-1-Metadata-and-Sequence-Separation.ipynb). 
-2. A folder for each [xml_set](Glossary-of-Terms.md#xml-set) as defined `xml_set_definitions` within your parameter yml file. 
-  * The keys in `xml_set_definitions` will be used to name these folders. 
+2. A directory for each [xml_set](Glossary-of-Terms.md#xml-set) as defined `xml_set_definitions` within your parameter yml file. 
+  * The keys in `xml_set_definitions` will be used to name these directorys. 
   * The initial contents will be `sequences.fasta` (the sequences of this [xml_set](Glossary-of-Terms.md#xml-set)) and `metadata.csv` (the metadata of this [xml_set](Glossary-of-Terms.md#xml-set)).
 3. A running copy of [Phase-2i-IQTree-Building.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb). 
-4. Within each [xml_set](Glossary-of-Terms.md#xml-set) folder the sub-folder `initial_trees`. This will house a IQTree tree and the TimeTree tree that will be inserted into the template xml (Phase 3). 
+4. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the sub-directory `initial_trees`. This will house a IQTree tree and the TimeTree tree that will be inserted into the template xml (Phase 3). 
 5. A running copy of [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb)
-6. Within each [xml_set](Glossary-of-Terms.md#xml-set) folder a running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
-7. Within each [xml_set](Glossary-of-Terms.md#xml-set) folder a running copy of the phase 3 [Phase-3-Gen-BDSKY-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-3-Gen-BDSKY-xml.ipynb).
+6. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
+7. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of the phase 3 [Phase-3-Gen-BDSKY-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-3-Gen-BDSKY-xml.ipynb).
 8. A running copy of a phase 4 notebook:
    * If running via sbatch: [Phase-4-SBATCH-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-SBATCH-Running-BEAST.ipynb).
    * If running locally [Phase-4-GNU-Parallel-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-GNU-Parallel-Running-BEAST.ipynb). 
-9. Within each [xml_set](Glossary-of-Terms.md#xml-set) folder the folder `beast_outputs` should appear. This houses all beast outputs (log files, .out files, tree files, etc.).
+9. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the directory `beast_outputs` should appear. This houses all beast outputs (log files, .out files, tree files, etc.).
 10. A copy of [Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb)
-   * If running via sbatch this will apper after shortly the `beast_outputs` folders.
+   * If running via sbatch this will apper after shortly the `beast_outputs` directorys.
    * If running locally this will appear after all the BEAST runs have finished. 
 
 #### Diagnostics Report and BEAST_pype Report (summary of outputs)
@@ -92,7 +92,7 @@ The copy of [Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb](https://gith
 Instructions for this are presented in the notebook itself, once all the BEAST runs have finished.
 
 Running will [Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb) will generate:
-* The 'outputs_and_reports' folder containing:
+* The 'outputs_and_reports' directory containing:
   * A merged log file '*_merged.log' for each of the [xml_sets](Glossary-of-Terms.md#xml-set).
   * A merged tree file '*_merged.trees' for each of the [xml_sets](Glossary-of-Terms.md#xml-set).
   * 'BEAST_runtimes.csv' a dataframe of the runtimes of BEAST 2 runs (scrapped from BEAST 2 screen output files).
@@ -189,8 +189,8 @@ beast_pype run-workflow BDSKY-Serial-Comparative parameters/locally_run_examples
 > The number of cores being used at one time depends on the phase of the workflow running.
 
 ### Differences in Outputs
-This variant of the [BDSKY-Serial Comparative workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial-Comparative.ipynb) will then run the in the same manner as the full version but miss Phases 2i and 2ii as such the Phase-2i-IQTree.ipynb.  As such the following will be missing from the [Time Stamped Folder](#time-stamped-folder):
+This variant of the [BDSKY-Serial Comparative workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial-Comparative.ipynb) will then run the in the same manner as the full version but miss Phases 2i and 2ii as such the Phase-2i-IQTree.ipynb.  As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
 * [Phase-2i-IQTree.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
-* Within the xml set folders the [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb). 
-* Within the xml set folders the 'initial_trees' sub-folder containing the outputs from phase 2.
+* Within the xml set directorys the [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb). 
+* Within the xml set directorys the 'initial_trees' sub-directory containing the outputs from phase 2.

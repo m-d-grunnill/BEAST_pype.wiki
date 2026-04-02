@@ -23,7 +23,7 @@ It is expected that the user comes prepared with the appropriate input data to r
 
 General steps:  
     1. Choose which template in the [parameters](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters) directory you want to run.   
-    2. Open the template Yaml (save it with new name in the `parameters` folder) and configure it  
+    2. Open the template Yaml (save it with new name in the `parameters` directory) and configure it  
     3. Follow running instructions below (based on which computer environment)   
 
 ## Running on HPC via SBATCH

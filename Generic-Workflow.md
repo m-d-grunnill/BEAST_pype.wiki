@@ -7,16 +7,16 @@
 ![simple_workflow_phases.png](image_files/simple_workflow_phases.png)
 
 # Workflow Variations
-There are three variations of the Generic workflow that can be run:
-1. [Full Workflow](#variation-1-running-the-workflow-in-full)
-2. [Skipping initial tree and using BEAST 2's initial tree](#variation-2-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
-3. [Ready to go xml](#variation-3-using-a-ready-to-go-xml)
+There are four main variations of the Generic workflow that can be run:
+1. [Full Workflow](#variation-1-running-the-workflow-in-full).
+2. [No Downsampling]() Downsampling is optional to this variation. 
+3. [Skipping initial tree and using BEAST 2's initial tree](#variation-2-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead).
+3. [Ready to go xml](#variation-3-using-a-ready-to-go-xml).
 
 # Workflow Inputs  
 - This workflow is intended for use with any BEAST 2 [template-xml](Glossary-of-Terms.md#template-xml) or a [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml).
-  - A [template-xml](Glossary-of-Terms.md#template-xml) has the sequences from a fasta file inserted, and depending on other
-  settings an initial tree added before being run by BEAST 2.  
-  - A [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml) BDSky-Serial xml will simply be run by BEAST 2.  
+  - A [template-xml](Glossary-of-Terms.md#template-xml) has both the sequences (from a fasta file) and sequence dates (from a csv/tsv) inserted, replacing the old data. Depending on other settings an initial tree may be added to [template-xml](Glossary-of-Terms.md#template-xml) before being run by BEAST 2.  
+  - A [ready-to-go-xml](Glossary-of-Terms.md#ready-to-go-xml) BEAST 2 xml will simply be run by BEAST 2.  
 
 For a more detailed overview of the [Generic workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) workflow's parameters see:
 * The top of [Generic workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb)
@@ -63,44 +63,43 @@ A template Parameter Yaml has been provided for use with the  [Generic workflow 
 
 ## Examples of running the Generic Workflow 
 
-Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/Generic](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/Generic) and [parameters/locally_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples). Launching any of the workflows with the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-Generic_*` or `LOCAL-Test-Generic_*` containing a **time stamped** folder (format 'YYYY-MM-DD_hour-min-sec').  
+Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/Generic](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/Generic) and [parameters/locally_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/Generic). You can use the ymls in [parameters/sbatch_run_examples/Generic](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/Generic) for launching the Generic workflow on [slurm](https://github.com/m-d-grunnill/BEAST_pype/wiki/Overview-of-running-workflows#running-on-hpc-via-sbatch). This will create the directory `Sbatch_Example-Generic_*`, '*' being the variation of the workflow you launched. Likewise, using a yml in [parameters/locally_run_examples](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/Generic) to launch te workflow [locally](https://github.com/m-d-grunnill/BEAST_pype/wiki/Overview-of-running-workflows#running-locally) will cause the creation of the directory `Local_Example-Generic_*`.  Within either the directorys `Sbatch_Example-Generic_*` or `Local_Example-Generic_*` there will be a **time stamped** sub-directory (format 'YYYY-MM-DD_hour-min-sec'). **Note** subsequent running of the parameterization will cause a new **time stamped** sub-directory (format 'YYYY-MM-DD_hour-min-sec') fo be created.
 
-If you [launched a workflow using slurm](Overview-of-running-workflows.md#running-on-hpc-via-sbatch), via `sbatch run-workflow.slurm workflows/Generic.ipnyb PATH_TO_PARAMETERS.yml`, shortly after the Generic workflow is 
-launched a running copy of [Generic workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb)
-should appear in the **time stamped** folder. 
+Regardless of which way you launched the workflow a running copy of the [Generic workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) should appear in the **time stamped** directory. 
 
-If you [launched a workflow locally at command line](Overview-of-running-workflows.md#running-locally-via-papermill), via `papermill run-workflow.slurm workflows/Generic.ipnyb PATH_TO_OUTPUT_NOTEBOOK.ipnyb PATH_TO_PARAMETERS.yml`, the
-running copy of [Generic workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) should appear 
-but be at the path you gave in the argument `PATH_TO_OUTPUT_NOTEBOOK.ipnyb`.
 
 The top code cell of this notebook will have a new code cell inserted below which replaces the default parameter values
 in [Generic workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) with the  values specified in
 your parameterization yml:
 ![top_of_generic_part1.png](image_files/top_of_generic_part1.png)  
-![top_of_generic_part2.png](image_files/top_of_generic_part2.png)  
+![top_of_generic_part2.png](image_files/top_of_generic_part2.png)
+![top_of_generic_part3.png](image_files/top_of_generic_part3.png)    
 
-### Workflow Outputs (in the Time Stamped Folder)
-The 'time stamped' folder will gradually fill with:
+### Workflow Outputs (in the Time Stamped directory)
+The 'time stamped' directory will gradually fill with:
 1. A running copy of [Phase-2i-IQTree-Building.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb).
-2. The folder `initial_trees`. This will house a IQTree tree and the TimeTree tree that will be inserted into the template xml (Phase 3).
-3. A running copy of [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb)
-4. A running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb)
-5. A running copy of the phase 3 [Phase-3-Gen-Generic-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-3-Gen-Generic-xml.ipynb).
-6. A running copy of a phase 4 notebook:
+2. The directory `initial_trees`. This will house a IQTree tree and the TimeTree tree. If downsampling does not occur, the TimeTree tree will be inserted into the template xml (Phase 3). If downsampling does occur, the TimeTree tree will be used as a part of the [downsampling method](https://github.com/m-d-grunnill/BEAST_pype/wiki/Downsampling). 
+3. A running copy of [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
+4. A running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb).
+5. A running copy of [Phase-2iii-IQTree-Building-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb).
+6. The directory `downsampled_initial_tree`. This will house a IQTree tree and the TimeTree tree. If downsampling does occur, the TimeTree tree will be inserted into the template xml (Phase 3). 
+7. A running copy of [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
+8. A running copy of [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb).
+9. A running copy of the phase 3 [Phase-3-Gen-Generic-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-3-Gen-Generic-xml.ipynb).
+10. A running copy of a phase 4 notebook:
    * If running via sbatch: [Phase-4-SBATCH-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-SBATCH-Running-BEAST.ipynb).
    * If running locally [Phase-4-GNU-Parallel-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-GNU-Parallel-Running-BEAST.ipynb). 
-7. The folder `beast_outputs`. This houses all beast outputs (log files, .out files, tree files, etc.).
+7. The directory `beast_outputs`. This houses all beast outputs (log files, .out files, tree files, etc.).
 8. A copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb)
-   * If running via sbatch this will appear after shortly the folder `beast_outputs`.
+   * If running via sbatch this will appear after shortly the directory `beast_outputs`.
    * If running locally this will appear after all the BEAST runs have finished. 
 
 
 #### Diagnostics Report and BEAST_pype Report (summary of outputs)
-The copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb) needs to be run **manually**. 
-Instructions for this are presented in the notebook itself, once all the BEAST runs have finished.
+Once all the BEAST runs have finished, the copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb) needs to be run **manually**. Instructions for this are presented in the notebook itself.
 
 Running will [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb) will generate:
-* The 'outputs_and_reports' folder containing:
+* The 'outputs_and_reports' directory containing:
   * The merged log file 'merged.log'.
   * The merged tree file 'merged.trees'.
   * 'BEAST_runtimes.csv' a dataframe of the runtimes of BEAST 2 runs (scrapped from BEAST 2 screen output files).
@@ -162,7 +161,49 @@ beast_pype run-workflow Generic parameters/locally_run_examples/Generic/full.yml
 > beast_pype will limit the maximum cores being used to all the available cores -1.
 > The number of cores being used at one time depends on the phase of the workflow running.
 
-## Variation 2: Skip building an initial tree and use BEAST 2's initial tree instead
+### Variation 2: Running the Workflow without Downsampling
+
+![simple_workflow_full.png](image_files/simple_workflow_full.png)
+
+You may not wish to perform downsampling when running the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb)
+
+
+### Modification to Input 
+
+
+> **REMINDER:** You can alter a copy of `[parameters/Template_Generic.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/Template_Generic.yml) so no downsampling takes place. See [Setting up a parameter yml file](#setting-up-a-parameter-yml-file-) section above.
+
+### Launching via Command Line
+The examples in the two sections below will run the variation of the workflow with
+the parameters set in [parameters/sbatch_run_examples/Generic/no-downsampling.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic/no-downsampling.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic/no-downsampling.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic/no-downsampling.yml) (for running locally). These examples will
+also create the directory `SBATCH-Test-Generic_no-initial-tree` if running via sbatch or `Local-Test-Generic_no-initial-tree` if running locally. All the outputs from running the workflow will be saved in either of these files.
+
+#### Running on a HPC via SBATCH
+> **Note** before using parameters/sbatch_run_examples/Generic/no-downsampling.yml: 
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
+> 
+To run the full version of [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) from command line via slurm's `sbatch` enter the following command:
+```bash
+cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
+sbatch run-workflow.slurm Generic parameters/sbatch_run_examples/Generic/no-downsampling.yml
+```
+
+#### Running Locally
+To run the full version of [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) from command line enter the following command:
+```bash
+cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
+conda activate beast_pype
+beast_pype run-workflow Generic parameters/locally_run_examples/Generic/no-downsampling.yml
+```
+
+> **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,
+> beast_pype will limit the maximum cores being used to all the available cores -1.
+> The number of cores being used at one time depends on the phase of the workflow running.
+
+### Differences in Outputs
+
+
+## Variation 3: Skip building an initial tree and use BEAST 2's initial tree instead
 
 ![simple_workflow_no_init_tree.png](image_files/simple_workflow_no_init_tree.png)
 
@@ -203,13 +244,13 @@ beast_pype run-workflow Generic parameters/locally_run_examples/Generic/no-initi
 > The number of cores being used at one time depends on the phase of the workflow running.
 
 ### Differences in Outputs
-This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in the same manner as the full version but miss Phases 2i and 2ii as such the Phase-2i-IQTree.ipynb.  As such the following will be missing from the [Time Stamped Folder](#time-stamped-folder):
+This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in the same manner as the full version but miss Phases 2i and 2ii as such the Phase-2i-IQTree.ipynb.  As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
 * [Phase-2i-IQTree.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
-* 'initial_trees' folder containing the outputs from phase 2.
+* 'initial_trees' directory containing the outputs from phase 2.
 
-## Variation 3: Using a ready to go xml
+## Variation 4: Using a ready to go xml
 
 ![simple_workflow_xml_ready.png](image_files/simple_workflow_xml_ready.png)
 
@@ -249,9 +290,9 @@ beast_pype run-workflow Generic parameters/locally_run_examples/Generic/xml-read
 > The number of cores being used at one time depends on the phase of the workflow running.
 
 ### Differences in Outputs
-This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in will miss phases 2-3 and copy the xml you provided into the **time stamped** folder and use it for running the rest of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb). As such the following will be missing from the [Time Stamped Folder](#time-stamped-folder):
+This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in will miss phases 2-3 and copy the xml you provided into the **time stamped** directory and use it for running the rest of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb). As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
 * [Phase-2i-IQTree.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
 * [Phase-3-Gen-Generic-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-3-Gen-Generic-xml.ipynb)
-* 'initial_trees' folder containing the outputs from phase 2.  
+* 'initial_trees' directory containing the outputs from phase 2.  

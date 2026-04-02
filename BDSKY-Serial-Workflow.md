@@ -69,11 +69,11 @@ A template Parameter Yaml has been provided for use with the [BDSKY-Serial workf
 
 ## Examples of running the BDSKY-Serial Workflow 
 
-Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/BDSKY-Serial](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/BDSKY-Serial) and [parameters/locally_run_examples/BDSKY-Serial](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/BDSKY-Serial). Launching any of the workflows with the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-BDSKY-Serial_*` or `LOCAL-Test-BDSKY-Serial_*` containing a **time stamped** folder (format 'YYYY-MM-DD_hour-min-sec').  
+Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/BDSKY-Serial](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/BDSKY-Serial) and [parameters/locally_run_examples/BDSKY-Serial](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/BDSKY-Serial). Launching any of the workflows with the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-BDSKY-Serial_*` or `LOCAL-Test-BDSKY-Serial_*` containing a **time stamped** directory (format 'YYYY-MM-DD_hour-min-sec').  
 
 If you [launched a workflow using slurm](Overview-of-running-workflows.md#running-on-hpc-via-sbatch), via `sbatch run-workflow.slurm workflows/BDSKY-Serial.ipnyb PATH_TO_PARAMETERS.yml`,  shortly after the BDSKY-Serial workflow is 
 launched a running copy of [BDSKY-Serial workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb)
-should appear in the **time stamped** folder. 
+should appear in the **time stamped** directory. 
 
 If you [launched a workflow locally at command line](Overview-of-running-workflows.md#running-locally-via-papermill), via `papermill run-workflow.slurm workflows/BDSKY-Serial.ipnyb PATH_TO_OUTPUT_NOTEBOOK.ipnyb PATH_TO_PARAMETERS.yml`, the
 running copy of [BDSKY-Serial workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) should appear 
@@ -83,19 +83,19 @@ The top code cell of this notebook will have a new code cell inserted below whic
 ![top_of_BDSKY_part1.png](image_files/top_of_BDSKY_part1.png)
 ![top_of_BDSKY_part2.png](image_files/top_of_BDSKY_part2.png)
 
-### Workflow Outputs (in the Time Stamped Folder)
-The 'time stamped' folder will gradually fill with:
+### Workflow Outputs (in the Time Stamped directory)
+The 'time stamped' directory will gradually fill with:
 1. A running copy of [Phase-2i-IQTree-Building.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb).
-2. The folder `initial_trees`. This will house a IQTree tree and the TimeTree tree that will be inserted into the template xml (Phase 3).
+2. The directory `initial_trees`. This will house a IQTree tree and the TimeTree tree that will be inserted into the template xml (Phase 3).
 3. A running copy of [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb)
 4. A running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb)
 5. A running copy of the phase 3 [Phase-3-Gen-BDSKY-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-3-Gen-BDSKY-xml.ipynb).
 6. A running copy of a phase 4 notebook:
    * If running via sbatch: [Phase-4-SBATCH-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-SBATCH-Running-BEAST.ipynb).
    * If running locally [Phase-4-GNU-Parallel-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-GNU-Parallel-Running-BEAST.ipynb). 
-7. The folder `beast_outputs`. This houses all beast outputs (log files, .out files, tree files, etc.).
+7. The directory `beast_outputs`. This houses all beast outputs (log files, .out files, tree files, etc.).
 8. A copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb)
-   * If running via sbatch this will apper after shortly the folder `beast_outputs`.
+   * If running via sbatch this will apper after shortly the directory `beast_outputs`.
    * If running locally this will appear after all the BEAST runs have finished. 
 
 
@@ -104,7 +104,7 @@ The copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://githu
 Instructions for this are presented in the notebook itself, once all the BEAST runs have finished.
 
 Running will [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb) will generate:
-* The 'outputs_and_reports' folder containing:
+* The 'outputs_and_reports' directory containing:
   * The merged log file 'merged.log'.
   * The merged tree file 'merged.trees'.
   * 'BEAST_runtimes.csv' a dataframe of the runtimes of BEAST 2 runs (scrapped from BEAST 2 screen output files).
@@ -200,11 +200,11 @@ beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Seria
 > The number of cores being used at one time depends on the phase of the workflow running.
 
 ### Differences in Outputs
-This variant of the [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) will then run the in the same manner as the full version but miss Phases 2i and 2ii as such the Phase-2i-IQTree.ipynb.  As such the following will be missing from the [Time Stamped Folder](#time-stamped-folder):
+This variant of the [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) will then run the in the same manner as the full version but miss Phases 2i and 2ii as such the Phase-2i-IQTree.ipynb.  As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
 * [Phase-2i-IQTree.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
-* 'initial_trees' folder containing the outputs from phase 2.
+* 'initial_trees' directory containing the outputs from phase 2.
 
 ## Variation 3: Using a ready to go xml
 
@@ -246,9 +246,9 @@ beast_pype run-workflow BDSKY-Serial parameters/locally_run_examples/BDSKY-Seria
 > The number of cores being used at one time depends on the phase of the workflow running.
 
 ### Differences in Outputs
-This variant of the [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) will then run the in will miss phases 2-3 and copy the xml you provided into the **time stamped** folder and use it for running the rest of the [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb). As such the following will be missing from the [Time Stamped Folder](#time-stamped-folder):
+This variant of the [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb) will then run the in will miss phases 2-3 and copy the xml you provided into the **time stamped** directory and use it for running the rest of the [BDSKY-Serial workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial.ipynb). As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
 * [Phase-2i-IQTree.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
 * [Phase-3-Gen-BDSKY-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-3-Gen-BDSKY-xml.ipynb)
-* 'initial_trees' folder containing the outputs from phase 2.  
+* 'initial_trees' directory containing the outputs from phase 2.  

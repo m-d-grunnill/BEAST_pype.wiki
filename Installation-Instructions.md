@@ -1,3 +1,7 @@
+# Notes
+
+A few problems occurred when running beast_pype from a zsh terminal. It is therefore, recommended that users install and run beast_pype from a bash terminal. 
+
 
 # General Usage Installation
 1. Create the beast_pype environment and install beast-pype package in it.
