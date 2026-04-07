@@ -7,4 +7,4 @@ $$
 r_i^{\text{norm}} = \frac{|r_i|}{\sum_{j=1}^n |r_j|}
 $$
 
-where $r_i$ is the $i_{th}$ residual and $n$ is the total number of residuals.
+where $r_i$ is the $i^{th}$ residual and $n$ is the total number of residuals.

@@ -10,7 +10,8 @@
 # Workflow Variations
 There are three variations of the BDSKY-Serial workflow that can be run:
 1. [Full Workflow](#variation-1-running-the-workflow-in-full)
-2. [Skipping initial tree and using BEAST 2's initial tree](#variation-2-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
+2. [No Downsampling](#variation-2-running-the-workflow-with-no-downsampling). 
+3. [Skipping initial tree and using BEAST 2's initial tree](#variation-3-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
 
 # Workflow Inputs
 - This workflow is intended for use with the Birth-Death Skyline (BDSKY)-Serial model (see https://www.beast2.org/files/bdskytutorialv2.1.1.pdf). 
@@ -47,14 +48,16 @@ A template Parameter Yaml has been provided for use with the  [BDSKY-Serial Comp
   * The 'Add pre-made Initial Tree' Section.
   * The 'Initial Tree Building & Downsampling' Section.
   * The 'MCMC Tree/Logfile names Chain-lengths & Save Steps' section.
-* For [SKIPPING INITIAL TREE AND USING BEAST 2'S INITIAL TREE](#variation-2-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
+* For [No Downsampling](#variation-2-running-the-workflow-with-no-downsampling):
+  * Fill in the yml file in the same manner as running the full workflow, BUT delete any sub-sections of the 'Initial Tree Building & Downsampling' section that refer to downsampling. 
+* For [SKIPPING INITIAL TREE AND USING BEAST 2'S INITIAL TREE](#variation-3-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
   * Comment out 'Add pre-made Initial Tree' Section.
   * Set 'use_initial_tree' to False and comment out the rest of the 'Initial Tree Building & Downsampling' section.
   * The 'MCMC Tree/Logfile names Chain-lengths & Save Steps' section.
 
 ## Examples of running the BDSKY-Serial Comparative Workflow 
 
-Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/BDSKY-Serial-Comparative) and [parameters/locally_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/BDSKY-Serial-Comparative). Launching any of the workflows with any of the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-BDSKY-Serial-Comparative_*` or `LOCAL-Test-BDSKY-Serial-Comparative_*` containing a **time stamped** directory (format 'YYYY-MM-DD_hour-min-sec').  
+Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/BDSKY-Serial-Comparative) and [parameters/locally_run_examples/BDSKY-Serial-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/BDSKY-Serial-Comparative). Launching any of the workflows with any of the example parameterization demonstrated here will create a directory starting with either `Sbatch_Example_BDSKY-Serial-Comparative_*` or `Local_Example_BDSKY-Serial-Comparative_*` containing a **time stamped** directory (format 'YYYY-MM-DD_hour-min-sec').  
 
 If you [launched a workflow using slurm](Overview-of-running-workflows.md#running-on-hpc-via-sbatch), via `sbatch run-workflow.slurm BDSKY-Serial-Comparative PATH_TO_PARAMETERS.yml`, shortly after the BDSKY-Serial Comparative workflow is launched a running copy of [BDSKY-Serial Comparative workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/BDSKY-Serial-Comparative.ipynb)
 should appear in the **time stamped** directory. 
@@ -124,7 +127,7 @@ There several variations available for running the BDSKY-Serial Workflow.
 
 The examples in the two sections below will run the variation of the workflow with
 the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial-Comparative/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial-Comparative/full.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial-Comparative/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial-Comparative/full.yml) (for running locally). These examples will
-also create the directory `SBATCH-Test-BDSKY-Serial-Comparative_full` if running via sbatch or `Local-Test-BDSKY-Serial-Comparative_full` if running locally. All the outputs from running the workflow will be saved in either of these files.
+also create the directory `Sbatch_Example_BDSKY-Serial-Comparative_full` if running via sbatch or `Local_Example_BDSKY-Serial-Comparative_full` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 
 ### Running on a HPC via SBATCH
@@ -164,7 +167,7 @@ The full [BDSKY-Serial Comparative workflow](https://github.com/m-d-grunnill/BEA
 ### Launching via Command Line
 The examples in the two sections below will run the variation of the workflow with
 the parameters set in [parameters/sbatch_run_examples/BDSKY-Serial-Comparative/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/BDSKY-Serial-Comparative/no-initial-tree.yml) (for running via sbatch) and [parameters/locally_run_examples/BDSKY-Serial-Comparative/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/BDSKY-Serial-Comparative/no-initial-tree.yml) (for running locally). These examples will
-also create the directory `SBATCH-Test-BDSKY-Serial-Comparative_no-initial-tree` if running via sbatch or `Local-Test-BDSKY-Serial-Comparative_no-initial-tree` if running locally. All the outputs from running the workflow will be saved in either of these files.
+also create the directory `Sbatch_Example_BDSKY-Serial-Comparative_no_initial_tree` if running via sbatch or `Local_Example_BDSKY-Serial-Comparative_no_initial_tree` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 #### Running on a HPC via SBATCH
 > **Note** before using parameters/sbatch_run_examples/BDSKY-Serial-Comparative/no-initial-tree.yml: 

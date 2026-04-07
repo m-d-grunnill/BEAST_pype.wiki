@@ -10,7 +10,8 @@
 # Workflow Variations
 There are three variations of the Generic workflow that can be run:
 1. [Full Workflow](#variation-1-running-the-workflow-in-full)
-2. [Skipping initial tree and using BEAST 2's initial tree](#variation-2-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
+2. [No Downsampling](#variation-2-running-the-workflow-with-no-downsampling). 
+3. [Skipping initial tree and using BEAST 2's initial tree](#variation-3-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
 
 # Workflow Inputs  
 - This workflow will work with any BEAST 2 [template-xml](Glossary-of-Terms.md#template-xml).
@@ -40,25 +41,22 @@ A template Parameter Yaml has been provided for use with the  [Generic Comparati
   * The 'Using a GPU when running BEAST 2' section.
   * The 'Use multiple cores/threads when running BEAST 2' section.
   * The 'Using a SLURM when running BEAST 2' section.
-* For [FULL WORKFLOW](#variation-1-running-the-workflow-in-full)
+* For [Full Workflow](#variation-1-running-the-workflow-in-full)
   * The 'Add pre-made Initial Tree' Section.
   * The 'Initial Tree Building & Downsampling' Section.
   * The 'MCMC Tree/Logfile names Chain-lengths & Save Steps' section.
-* For [SKIPPING INITIAL TREE AND USING BEAST 2'S INITIAL TREE](#variation-2-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
+* For [No Downsampling](#variation-2-running-the-workflow-with-no-downsampling):
+  * Fill in the yml file in the same manner as running the full workflow, BUT delete any sub-sections of the 'Initial Tree Building & Downsampling' section that refer to downsampling. 
+* For [Skipping Initial Tree And Using Beast 2 S Initial Tree](#variation-3-skip-building-an-initial-tree-and-use-beast-2s-initial-tree-instead)
   * Comment out 'Add pre-made Initial Tree' Section.
   * Set 'use_initial_tree' to False and comment out the rest of the 'Initial Tree Building & Downsampling' section.
   * The 'MCMC Tree/Logfile names Chain-lengths & Save Steps' section.
 
 ## Examples of running the Generic Comparative Workflow 
 
-Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/Generic-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/Generic-Comparative) and [parameters/locally_run_examples/Generic-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/Generic-Comparative). Launching any of the workflows with any of the example parameterization demonstrated here will create a directory starting with either `SBATCH-Test-Generic-Comparative_*` or `LOCAL-Test-Generic-Comparative_*` containing a **time stamped** directory (format 'YYYY-MM-DD_hour-min-sec').  
+Here we demonstrate the workflow outputs via running the example parameterization in [parameters/sbatch_run_examples/Generic-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/Generic-Comparative) and [parameters/locally_run_examples/Generic-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/Generic-Comparative). You can use the ymls in [parameters/sbatch_run_examples/Generic-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/sbatch_run_examples/Generic-Comparative) for launching the Generic-Comparative workflow on [slurm](https://github.com/m-d-grunnill/BEAST_pype/wiki/Overview-of-running-workflows#running-on-hpc-via-sbatch). This will create the directory `Sbatch_Example_Generic_Comparative_*`, '*' being the variation of the workflow you launched. Likewise, using a yml in [parameters/locally_run_examples/Generic-Comparative](https://github.com/m-d-grunnill/BEAST_pype/tree/main/parameters/locally_run_examples/Generic-Comparative) to launch te workflow [locally](https://github.com/m-d-grunnill/BEAST_pype/wiki/Overview-of-running-workflows#running-locally) will cause the creation of the directory `Local_Example_Generic_Comparative_*`.  Within either the directories `Sbatch_Example_Generic_Comparative_*` or `Local_Example_Generic_Comparative_*` there will be a **time stamped** sub-directory (format 'YYYY-MM-DD_hour-min-sec'). **Note** subsequent running of the parameterization will cause a new **time stamped** sub-directory (format 'YYYY-MM-DD_hour-min-sec') fo be created.
 
-If you [launched a workflow using slurm](Overview-of-running-workflows.md#running-on-hpc-via-sbatch), via `sbatch run-workflow.slurm workflows/Generic-Comparative.ipnyb PATH_TO_PARAMETERS.yml`,  shortly after the Generic Comparative workflow is launched a running copy of [Generic Comparative workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic-Comparative.ipynb)
-should appear in the **time stamped** directory. 
-
-If you [launched a workflow locally at command line](Overview-of-running-workflows.md#running-locally-via-papermill), via `papermill run-workflow.slurm workflows/Generic-Comparative.ipnyb PATH_TO_OUTPUT_NOTEBOOK.ipnyb PATH_TO_PARAMETERS.yml`, the
-running copy of [Generic Comparative workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic-Comparative.ipynb) should appear 
-but be at the path you gave in the argument `PATH_TO_OUTPUT_NOTEBOOK.ipnyb`.
+Regardless of which way you launched the workflow a running copy of the [Generic Comparative workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic-Comparative.ipynb) should appear in the **time stamped** directory. 
 
 The top code cell of this notebook will have a new code cell inserted below which replaces the default parameter values
 in [Generic Comparative workflow notebook](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic-Comparative.ipynb) with the  values specified in
@@ -70,7 +68,7 @@ your parameterization yml:
 The 'time stamped' directory will gradually fill with:
 1. A running copy of [Phase-1-Metadata-and-Sequence-Separation.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-1-Metadata-and-Sequence-Separation.ipynb). 
 2. A directory for each [xml_set](Glossary-of-Terms.md#xml-set) as defined `xml_set_definitions` within your parameter yml file. 
-  * The keys in `xml_set_definitions` will be used to name these directorys. 
+  * The keys in `xml_set_definitions` will be used to name these directories. 
   * The initial contents will be `sequences.fasta` (the sequences of this [xml_set](Glossary-of-Terms.md#xml-set)) and `metadata.csv` (the metadata of this [xml_set](Glossary-of-Terms.md#xml-set)).
 3. A running copy of [Phase-2i-IQTree-Building.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb). 
 4. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the sub-directory `initial_trees`. This will house a IQTree tree and the TimeTree tree that will be inserted into the template xml (Phase 3). 
@@ -123,7 +121,7 @@ There several variations available for running the Generic Workflow.
 
 The examples in the two sections below will run the variation of the workflow with
 the parameters set in [parameters/sbatch_run_examples/Generic-Comparative/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic-Comparative/full.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic-Comparative/full.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic-Comparative/full.yml) (for running locally). These examples will
-also create the directory `SBATCH-Test-Generic-Comparative_full` if running via sbatch or `Local-Test-Generic-Comparative_full` if running locally. All the outputs from running the workflow will be saved in either of these files.
+also create the directory `Sbatch_Example_Generic-Comparative_full` if running via sbatch or `Local_Example_Generic-Comparative_full` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 
 ### Running on a HPC via SBATCH
@@ -163,7 +161,7 @@ The full [Generic Comparative workflow](https://github.com/m-d-grunnill/BEAST_py
 ### Launching via Command Line
 The examples in the two sections below will run the variation of the workflow with
 the parameters set in [parameters/sbatch_run_examples/Generic-Comparative/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/Generic-Comparative/no-initial-tree.yml) (for running via sbatch) and [parameters/locally_run_examples/Generic-Comparative/no-initial-tree.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/Generic-Comparative/no-initial-tree.yml) (for running locally). These examples will
-also create the directory `SBATCH-Test-Generic-Comparative_no-initial-tree` if running via sbatch or `Local-Test-Generic-Comparative_no-initial-tree` if running locally. All the outputs from running the workflow will be saved in either of these files.
+also create the directory `Sbatch_Example_Generic-Comparative_no_initial_tree` if running via sbatch or `Local_Example_Generic-Comparative_no_initial_tree` if running locally. All the outputs from running the workflow will be saved in either of these files.
 
 #### Running on a HPC via SBATCH
 > **Note** before using parameters/sbatch_run_examples/Generic-Comparative/no-initial-tree.yml: 

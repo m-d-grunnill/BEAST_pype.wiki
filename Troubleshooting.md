@@ -14,7 +14,7 @@ When running locally the stack trace for errors will normally be displayed in th
 If running via `sbatch` using the slurm file `run-workflow.slurm` such a stack trace will appear in the file `beast_pype_*.out` (* being the job id number).
 
 ```Bash
-(beast_pype) ~/BEAST_pype$ papermill workflows/Generic.ipynb Generic.ipynb -f Break_Generic_xml-ready-to-go.yml 
+(beast_pype) ~/BEAST_pype$ papermill workflows/Generic.ipynb Generic.ipynb -f Break_Generic_xml_ready_to_go.yml 
 Input Notebook:  workflows/Generic.ipynb
 Output Notebook: Generic.ipynb
 Executing:   0%|                                                                                                                                                                                                      | 0/53 [00:00<?, ?cell/s]Executing notebook with kernel: beast_pype
