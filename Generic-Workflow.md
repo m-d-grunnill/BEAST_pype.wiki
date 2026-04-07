@@ -84,15 +84,17 @@ The 'time stamped' directory will then gradually fill with:
 3. A running copy of [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
 4. A running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb).
 5. A running copy of [Phase-2iii-IQTree-Building-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb).
-6. The directory `downsampled_initial_tree`. This will house a IQTree tree and the TimeTree tree. If downsampling does occur, the TimeTree tree will be inserted into the template xml (Phase 3). 
-7. A running copy of [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
-8. A running copy of [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb).
-9. A running copy of the phase 3 [Phase-3-Gen-Generic-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-3-Gen-Generic-xml.ipynb).
-10. A running copy of a phase 4 notebook:
+6. The fasta file containing downsampled sequences, `downsampled_sequences.fasta`.
+7. The csv file containing the metadata for the downsampled sequences, `downsampled_metadata.csv`.
+8. The directory `downsampled_initial_tree`. This will house a IQTree tree and the TimeTree tree. If downsampling does occur, the TimeTree tree will be inserted into the template xml (Phase 3). 
+9. A running copy of [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
+10. A running copy of [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb).
+11. A running copy of the phase 3 [Phase-3-Gen-Generic-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-3-Gen-Generic-xml.ipynb).
+12. A running copy of a phase 4 notebook:
    * If running via sbatch: [Phase-4-SBATCH-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-SBATCH-Running-BEAST.ipynb).
    * If running locally [Phase-4-GNU-Parallel-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-GNU-Parallel-Running-BEAST.ipynb). 
-7. The directory `beast_outputs`. This houses all beast outputs (log files, .out files, tree files, etc.).
-8. A copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb)
+13. The directory `beast_outputs`. This houses all beast outputs (log files, .out files, tree files, etc.).
+14. A copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb)
    * If running via sbatch this will appear after shortly the directory `beast_outputs`.
    * If running locally this will appear after all the BEAST runs have finished. 
 
@@ -205,9 +207,9 @@ beast_pype run-workflow Generic parameters/locally_run_examples/Generic/no-downs
 
 ### Differences in Outputs
 
-This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in the same manner as the full version but skip downsampling within Phase 2ii and completely miss Phases 2iii and 2iv. As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
-* The fasta file containing downsampled sequences, 'downsampled_sequences.fasta'.
-* The csv file containing the metadata for the downsampled sequences, downsampled_metadata.csv.
+This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in the same manner as the full version but skip downsampling within Phase 2ii and completely miss Phases 2iii and 2iv. As such the following will be **MISSING** from the [Time Stamped directory](#time-stamped-directory):
+* The fasta file containing downsampled sequences, `downsampled_sequences.fasta`.
+* The csv file containing the metadata for the downsampled sequences, `downsampled_metadata.csv`.
 * [Phase-2iii-IQTree-Building-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
@@ -255,13 +257,13 @@ beast_pype run-workflow Generic parameters/locally_run_examples/Generic/no-initi
 > The number of cores being used at one time depends on the phase of the workflow running.
 
 ### Differences in Outputs
-This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in the same manner as the full version but miss Phases 2i to 2iv. As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
+This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in the same manner as the full version but miss Phases 2i to 2iv. As such the following will be **MISSING** from the [Time Stamped directory](#time-stamped-directory):
 * [Phase-2i-IQTree.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
 * 'initial_trees' directory containing the outputs from phase 2i to 2ii.
-* The fasta file containing downsampled sequences, 'downsampled_sequences.fasta'.
-* The csv file containing the metadata for the downsampled sequences, downsampled_metadata.csv.
+* The fasta file containing downsampled sequences, `downsampled_sequences.fasta`.
+* The csv file containing the metadata for the downsampled sequences, `downsampled_metadata.csv`.
 * [Phase-2iii-IQTree-Building-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
@@ -307,13 +309,13 @@ beast_pype run-workflow Generic parameters/locally_run_examples/Generic/xml-read
 > The number of cores being used at one time depends on the phase of the workflow running.
 
 ### Differences in Outputs
-This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in will miss phases 2-3 and copy the xml you provided into the **time stamped** directory and use it for running the rest of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb). As such the following will be missing from the [Time Stamped directory](#time-stamped-directory):
+This variant of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb) will then run the in will miss phases 2-3 and copy the xml you provided into the **time stamped** directory and use it for running the rest of the [Generic workflow](https://github.com/m-d-grunnill/BEAST_pype/tree/main/src/beast_pype/workflows/Generic.ipynb). As such the following will be **MISSING** from the [Time Stamped directory](#time-stamped-directory):
 * [Phase-2i-IQTree.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
 * 'initial_trees' directory containing the outputs from phase 2i to 2ii.
-* The fasta file containing downsampled sequences, 'downsampled_sequences.fasta'.
-* The csv file containing the metadata for the downsampled sequences, downsampled_metadata.csv.
+* The fasta file containing downsampled sequences, `downsampled_sequences.fasta`.
+* The csv file containing the metadata for the downsampled sequences, `downsampled_metadata.csv`.
 * [Phase-2iii-IQTree-Building-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb)
 * [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb) 
 * [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb) 
