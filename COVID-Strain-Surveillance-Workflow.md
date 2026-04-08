@@ -2,6 +2,33 @@
 - The [COVID Strain Surveillance Workflow](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/COVID-Strain-Surveillance.ipynb) makes comparisons between a dominant resident (DR) stain and Variant of Interest strains (VOIs) of COVID-19, using the BDSKY-Serial model.
 - The [COVID Strain Surveillance Workflow](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/COVID-Strain-Surveillance.ipynb) acts as a wrapper for the [BDSKY-Serial Comparative workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/BDSKY-Serial-Comparative-Workflow).
 
+# Running an Example of the [COVID Strain Surveillance Workflow](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/COVID-Strain-Surveillance.ipynb). 
+The examples in the two sections below will run the variation of the workflow with
+the parameters set in [parameters/sbatch_run_examples/COVID-Strain-Surveillance.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/sbatch_run_examples/COVID-Strain-Surveillance.yml) (for running via sbatch) and [parameters/locally_run_examples/COVID-Strain-Surveillance.yml](https://github.com/m-d-grunnill/BEAST_pype/blob/main/parameters/locally_run_examples/COVID-Strain-Surveillance.yml) (for running locally). These examples will
+also create the directory `Sbatch_Example-COVID-Surveillance` if running via sbatch or `Local_Example-COVID-Surveillance` if running locally. All the outputs from running the workflow will be saved in either of these files.
+
+#### Running on a HPC via SBATCH
+> **Note** before using parameters/sbatch_run_examples/COVID-Strain-Surveillance.yml: 
+> If the SLURM schedular on the HPC you are using requires a partition to be named you will have uncommented the line beginning `#'--partition':` and add the name of a partition after the ': '. Likewise, you may have to do the same for `#'--account':`.
+
+To run the [COVID Strain Surveillance Workflow](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/COVID-Strain-Surveillance.ipynb)  from command line via slurm's `sbatch` enter the following command:
+```bash
+cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
+sbatch run-workflow.slurm COVID-Strain-Surveillance parameters/sbatch_run_examples/COVID-Strain-Surveillance.yml
+```
+
+#### Running Locally
+To run the [COVID Strain Surveillance Workflow](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/COVID-Strain-Surveillance.ipynb) from command line enter the following command:
+```bash
+cd LOCATION_YOU_CLONED_THE_BEAST_PYPE_REPO_TO
+conda activate beast_pype
+beast_pype run-workflow COVID-Strain-Surveillance parameters/locally_run_examples/COVID-Strain-Surveillance.yml
+```
+
+> **NOTE:** if the argument `max_threads` is not given in your parameter yml file when running locally,
+> beast_pype will limit the maximum cores being used to all the available cores -1.
+> The number of cores being used at one time depends on the phase of the workflow running.
+
 
 # Differences from [BDSKY-Serial Comparative Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/BDSKY-Serial-Comparative-Workflow)
 
@@ -42,3 +69,4 @@ The final set of changes in the parameterization of [COVID Strain Surveillance W
 There are two differences in the output of [COVID Strain Surveillance Workflow](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/COVID-Strain-Surveillance.ipynb) compared to [BDSKY-Serial Comparative workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/BDSKY-Serial-Comparative-Workflow):
 1. The first file to appear the 'time stamped' directory will be a running copy of [COVID-Strain-Surveillance.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/COVID-Strain-Surveillance.ipynb). This is followed by a running copy of [BDSKY-Serial-Comparative.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflows/BDSKY-Serial-Comparative.ipynb). The other files appear as described in [BDSKY-Serial Comparative workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/BDSKY-Serial-Comparative-Workflow).
 2. As mentioned above the [COVID Strain Surveillance parameter report template](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/report_templates/COVID-Strain-Surveillance.ipynb) is used to generate the file `BEAST_pype-Report.ipynb` in the directory `outputs_and_reports`.
+
