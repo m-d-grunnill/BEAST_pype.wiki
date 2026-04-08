@@ -68,26 +68,28 @@ in [BDSKY-Serial Comparative workflow notebook](https://github.com/m-d-grunnill/
 ![top_of_BDSKY-Comparative_part3.png](image_files/top_of_BDSKY-Comparative_part3.png)
 
 ### Workflow Outputs (in the Time Stamped directory)
-1. A running copy of [Phase-1-Metadata-and-Sequence-Separation.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-1-Metadata-and-Sequence-Separation.ipynb). 
-2. A directory for each [xml_set](Glossary-of-Terms.md#xml-set) as defined `xml_set_definitions` within your parameter yml file. 
+The 'time stamped' directory will then gradually fill with:
+1. A yml file, called `pipeline_run_info.yml`. This records specific information to do with this run of the workflow (such as parameters, MCMC chains kept and burnin used).
+2. A running copy of [Phase-1-Metadata-and-Sequence-Separation.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-1-Metadata-and-Sequence-Separation.ipynb). 
+3. A directory for each [xml_set](Glossary-of-Terms.md#xml-set) as defined `xml_set_definitions` within your parameter yml file. 
   * The keys in `xml_set_definitions` will be used to name these directories. 
   * The initial contents will be `sequences.fasta` (the sequences of this [xml_set](Glossary-of-Terms.md#xml-set)) and `metadata.csv` (the metadata of this [xml_set](Glossary-of-Terms.md#xml-set)).
-1. A running copy of [Phase-2i-IQTree-Building.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb). 
-2. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the sub-directory `initial_trees`. This will house a IQTree tree and the TimeTree tree. If downsampling does not occur, the TimeTree tree will be inserted into the template xml (Phase 3). If downsampling does occur, the TimeTree tree will be used as a part of the [downsampling method](https://github.com/m-d-grunnill/BEAST_pype/wiki/Downsampling). 
-3. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
-4. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb,).
-5. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the fasta file containing downsampled sequences of that xml_set, `downsampled_sequences.fasta`.
-6. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the csv file containing the metadata for the downsampled sequences of that xml_set, `downsampled_metadata.csv`.
-7. A running copy of [Phase-2iii-IQTree-Building-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
-8. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a sub-directory `downsampled_initial_tree`. This will house a IQTree tree and the TimeTree tree. If downsampling does occur, the TimeTree tree will be inserted into the template xml (Phase 3). 
-9. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
-10. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb,).
-11. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of the phase 3 [Phase-3-Gen-BDSKY-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-3-Gen-BDSKY-xml.ipynb).
-12. A running copy of a phase 4 notebook:
+4. A running copy of [Phase-2i-IQTree-Building.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Building.ipynb). 
+5. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the sub-directory `initial_trees`. This will house a IQTree tree and the TimeTree tree. If downsampling does not occur, the TimeTree tree will be inserted into the template xml (Phase 3). If downsampling does occur, the TimeTree tree will be used as a part of the [downsampling method](https://github.com/m-d-grunnill/BEAST_pype/wiki/Downsampling). 
+6. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2i-IQTree-Correction.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
+7. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2ii-TreeTime-and-Down-Sampling.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb,).
+8. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the fasta file containing downsampled sequences of that xml_set, `downsampled_sequences.fasta`.
+9. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the csv file containing the metadata for the downsampled sequences of that xml_set, `downsampled_metadata.csv`.
+10. A running copy of [Phase-2iii-IQTree-Building-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
+11. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a sub-directory `downsampled_initial_tree`. This will house a IQTree tree and the TimeTree tree. If downsampling does occur, the TimeTree tree will be inserted into the template xml (Phase 3). 
+12. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2iii-IQTree-Correction-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2i-IQTree-Correction.ipynb).
+13. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of [Phase-2iv-TreeTime-with-Downsampled-Data.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-2ii-TreeTime-and-Down-Sampling.ipynb,).
+14. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory a running copy of the phase 3 [Phase-3-Gen-BDSKY-xml.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-3-Gen-BDSKY-xml.ipynb).
+15. A running copy of a phase 4 notebook:
    * If running via sbatch: [Phase-4-SBATCH-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-SBATCH-Running-BEAST.ipynb).
    * If running locally [Phase-4-GNU-Parallel-Running-BEAST.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-4-GNU-Parallel-Running-BEAST.ipynb). 
-12. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the directory `beast_outputs` should appear. This houses all beast outputs (log files, .out files, tree files, etc.).
-13. A copy of [Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb)
+16. Within each [xml_set](Glossary-of-Terms.md#xml-set) directory the directory `beast_outputs` should appear. This houses all beast outputs (log files, .out files, tree files, etc.).
+17. A copy of [Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/blob/main/src/beast_pype/workflow_modules/Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb)
    * If running via sbatch this will appear after shortly the `beast_outputs` directories.
    * If running locally this will appear after all the BEAST runs have finished. 
 

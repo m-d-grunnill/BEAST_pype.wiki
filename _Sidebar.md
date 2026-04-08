@@ -8,12 +8,12 @@
 ## Guides on specific workflows:
 ### Simple Workflows:
 * [Generic Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/Generic-Workflow)
-* [BDSKY Serial Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/BDSKY-Serial-Workflow)
+* [BDSKY-Serial Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/BDSKY-Serial-Workflow)
 ### Comparative Workflows
 * [Generic Comparative Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/Generic-Comparative-Workflow)
 * [BDSKY Serial Comparative Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/BDSKY-Serial-Comparative-Workflow)
 ### Pathogen Specific Workflows
-* [COVID-Strain-Surveillance](https://github.com/m-d-grunnill/BEAST_pype/wiki/COVID-Strain-Surveillance)
+* [COVID Strain Surveillance Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/COVID-Strain-Surveillance-Workflow)
 ### Utility Workflows
 * [Optimisation Workflow](https://github.com/m-d-grunnill/BEAST_pype/wiki/Optimisation)
 # Method Details
