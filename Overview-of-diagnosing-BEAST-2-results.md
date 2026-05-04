@@ -20,7 +20,7 @@ With simple analyses it is assumed that PATH-TO-BEAST-2-OUTPUTS is a directory
 containing either: 
 * All the BEAST 2 '.log', '.trees' and '.out' you wish to analyse, along with the 'xml' you used to run beast. The 'xml' should be called 'beast.xml'.
 * A subdirectory named 'beast_outputs' containing all the BEAST 2 of the files mentioned in the first bullet point.
-> Note you can provide path to the 'xml' you used to run BEAST 2 by appending your command with `-p beast_xml_path PATH-TO-BEAST-XML`
+> Note you can provide path to the 'xml' you used to run BEAST 2 by appending your command with `--beast-xml-path PATH-TO-BEAST-XML`
 
 Report templates for simple analyses produces a parameterized copy of [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://github.com/m-d-grunnill/BEAST_pype/src/beast_pype/workflow_modules/Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb)
 in the PATH-TO-BEAST-2-OUTPUTS. This is to be run manually and contains its own instructions.
