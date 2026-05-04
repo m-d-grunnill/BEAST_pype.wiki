@@ -28,6 +28,7 @@ The command below demonstrates how to install the BDSKY package used in the [BDS
 ```bash
 packagemanager -add BDSKY
 packagemanager -add BEASTLabs
+packagemanager -add CCD
 ```
 5. For using the widgets (interactive GUI) in Phase-5-Diagnosing_Outputs_and_Generate_Report.ipynb notebook you **MAY** need to run the commands below:
 ```bash
@@ -75,6 +76,7 @@ The command below demonstrates how to install the BDSKY package used in the [BDS
 ```bash
 packagemanager -add BDSKY
 packagemanager -add BEASTLabs
+packagemanager -add CCD
 ```
 
 6. For using the widgets (interactive GUI) in Phase-5-Diagnosing_Outputs_and_Generate_Report.ipynb notebook you **MAY** need to run the commands below:
