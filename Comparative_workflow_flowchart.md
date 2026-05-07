@@ -79,8 +79,8 @@ flowchart TD
     Diagnostic --> log_file@{ shape: in-out, label: "Merged log files" }
     Diagnostic --> Params_Report@{ shape: doc, label: "Report on Parameters" }
     log_file --> Params_Report
-    Diagnostic --> MCC_file@{ shape: in-out, label: "MCC summaries" }
-    MCC_file --> Tree_Report@{ shape: doc, label: "Tree Report*" }
+    Diagnostic --> summary_files@{ shape: in-out, label: "Tree Summaries" }
+    summary_files --> Tree_Report@{ shape: doc, label: "Tree Report*" }
     Diagnostic --> Tree_Report
     end
 

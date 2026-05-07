@@ -23,8 +23,18 @@ In general, a beast_pype workflow does the following:
    2. **This modified XML is run in BEAST-2 several times in parallel** _(either on a cluster or on a local computer)._
    3. **Generates a jupyter notebook (Diagnostic)** _that pulls in the results of all the different results (similar to Tracer). In the notebook 
 the user selects converged chains and a burnin_ **to create a merged logfile and tree**.  
-   4. _Finally, the Diagnostic notebook_ **produces a Report notebook** _on the merged log files. Includes plots and tables of estimated 
-parameters and results. A html version of the notebook is also generated_.
+   4. _Finally, the Diagnostic notebook produces_: 
+    
+  * A report notebook on parameters that summarizes merged log files. 
+  * A report notebook on trees that summarizes merged tree files. 
+
+
+
+
+
+
+
+Both these reports Includes plots and tables of estimated parameters and results. A html version of these report notebook is also generated.
 
 Flow:
 - A "parameter" Yaml setups the BEAST_pype workflow._(The user parameterises the beast_pype workflow in the Yaml file, e.g. which template xml to use, fasta to use, 

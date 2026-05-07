@@ -106,9 +106,9 @@ Running will [Phase-5-Diagnosing-XML-sets-and-Generate-Report.ipynb](https://git
   * The BEAST_pype-Report.ipynb notebook this contains summary figures and statistics of the results from running BEAST_pype.
   * The BEAST_pype-Report.html. This a html version of BEAST_pype-Report.ipynb with the code cells removed.
   * If you are running BEAST_pype on via sbatch the file 'BEAST_slurm_stats.csv' should appear. This is dataframe of various metrics recorded by slurm as it carried out your BEAST runs. 
-  *  A MCC tree file '*_mcc.nexus' for each of the [xml_sets](Glossary-of-Terms.md#xml-set).
+  *  A summary tree file '\*_\*_summary_tree.nexus' for each of the [xml_sets](Glossary-of-Terms.md#xml-set).
   * The Tree-Report.ipynb notebook this contains summary figures and statistics of the trees from BEAST_pype.
-  * The file '*_mcc_tree_data.csv' is a dataframe on each node and tip listed in the corresponding '*_mcc_tree.nexus', with fields starting with 'height' converted to a date (YYYY-MM-DD, format). There will be one of these for each [xml_set](Glossary-of-Terms.md#xml-set).
+  * The file '\*_\*_summary_tree_data.csv' is a dataframe on each node and tip listed in the corresponding '\*_\*_summary_tree_tree.nexus', with fields starting with 'height' converted to a date (YYYY-MM-DD, format). There will be one of these for each [xml_set](Glossary-of-Terms.md#xml-set).
   * The Tree-Report.html. This a html version of Tree-Report.ipynb with the code cells removed.
 
 ### Checking on Progress

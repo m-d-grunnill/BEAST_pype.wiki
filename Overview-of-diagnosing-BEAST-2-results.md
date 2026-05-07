@@ -33,7 +33,7 @@ will fill with:
 * 'BEAST_runtimes.csv' a dataframe of the runtimes of BEAST 2 runs (scrapped from BEAST 2 screen output files).
 * The BEAST_pype-Report.ipynb notebook this contains summary figures and statistics of the results from running BEAST_pype.
 * The BEAST_pype-Report.html. This a html version of BEAST_pype-Report.ipynb with the code cells removed.
-* The MCC tree file 'mcc.nexus'.
+* The summary tree file '\*_summary_tree.nexus'.
 
 
 ### Generic
@@ -74,7 +74,7 @@ will fill with:
 * The BEAST_pype-Report.ipynb notebook this contains summary figures and statistics of the results from running BEAST_pype.
 * The BEAST_pype-Report.html. This a html version of BEAST_pype-Report.ipynb with the code cells removed.
 * If you are running BEAST_pype on via sbatch the file 'BEAST_slurm_stats.csv' should appear. This is dataframe of various metrics recorded by slurm as it carried out your BEAST runs. 
-*  A MCC tree file '*_mcc.nexus' for each of the [xml_sets](Glossary-of-Terms.md#xml-set).
+*  A summary tree file '*\_\*_summary_tree.nexus' for each of the [xml_sets](Glossary-of-Terms.md#xml-set).
 
 ### Generic-Comparative
 

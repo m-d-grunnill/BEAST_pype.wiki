@@ -29,8 +29,8 @@ flowchart TD
       Diagnostic --> log_file@{ shape: in-out, label: "Merged log file" }
       Diagnostic --> Params_Report@{ shape: doc, label: "Report on Parameters" }
       log_file --> Params_Report
-      Diagnostic --> MCC_file@{ shape: in-out, label: "MCC summary" }
-      MCC_file --> Tree_Report@{ shape: doc, label: "Tree Report*" }
+      Diagnostic --> summary_file@{ shape: in-out, label: "Tree summary" }
+      summary_file --> Tree_Report@{ shape: doc, label: "Tree Report*" }
       Diagnostic --> Tree_Report
     end
     classDef green fill:#4CAF50,stroke:#333,stroke-width:2px;
@@ -39,7 +39,7 @@ flowchart TD
     class Params_Report green; 
     class Xml_Building blue;
     class Initial_tree_building,Initial_tree,Downsampling,Xml_Building,Downsampled_Metadata_Sequences,Downsampled_Initial_tree_building,Downsampled_Initial_tree dashed;
-    class Diagnostic,log_file,Params_Report,MCC_file,Tree_Report phase5;
+    class Diagnostic,log_file,Params_Report,summary_file,Tree_Report phase5;
 
     %% Define colors for each phase
     classDef Phase_2 fill:#FFD700,stroke:#333,stroke-width:2px;      %% Gold

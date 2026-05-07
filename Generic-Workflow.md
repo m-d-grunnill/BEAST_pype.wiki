@@ -111,9 +111,9 @@ Running will [Phase-5-Diagnosing-Outputs-and-Generate-Report.ipynb](https://gith
   * The BEAST_pype-Report.ipynb notebook this contains summary figures and statistics of the results from running BEAST_pype.
   * The BEAST_pype-Report.html. This a html version of BEAST_pype-Report.ipynb with the code cells removed.
   * If you are running BEAST_pype on via sbatch the file 'BEAST_slurm_stats.csv' should appear. This is dataframe of various metrics recorded by slurm as it carried out your BEAST runs. 
-  * The MCC tree file 'mcc_tree.nexus'.
+  * The summary tree file '\*_summary_tree.nexus'.
   * The Tree-Report.ipynb notebook this contains summary figures and statistics of the trees from BEAST_pype.
-  * The file 'mcc_tree_data.csv' is a dataframe on each node and tip listed 'mcc_tree.nexus', with fields starting with 'height' converted to a date (YYYY-MM-DD, format).
+  * The file '\*_summary_tree_data.csv' is a dataframe on each node and tip listed '\*_summary_tree.nexus', with fields starting with 'height' converted to a date (YYYY-MM-DD, format).
   * The Tree-Report.html. This a html version of Tree-Report.ipynb with the code cells removed.
 
 
